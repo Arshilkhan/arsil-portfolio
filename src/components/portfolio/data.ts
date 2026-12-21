@@ -157,13 +157,42 @@ export const SKILL_GROUPS: {
 
     ];
 
-export const PROJECTS = [
-    // Business applications
+export type ProjectSection = {
+    /** Screenshot served from /public. */
+    image: string;
+    title: string;
+    body: string;
+};
+
+export type Project = {
+    /** URL segment of the project's page, /projects/<slug>. */
+    slug: string;
+    category: "fullstack" | "ml";
+    title: string;
+    tag: string;
+    description: string;
+    features: string[];
+    tech: string[];
+    /** Longer introduction shown at the top of the project page. */
+    overview?: string;
+    /** Screenshots with an explanation each; the first is the card's cover. */
+    sections?: ProjectSection[];
+    /** A short caveat shown on the project page, for example about demo data. */
+    note?: string;
+};
+
+export const PROJECTS: Project[] = [
+    // Full-stack projects
     {
+        slug: "abjad-erp",
+        category: "fullstack",
         title: "Abjad ERP",
         tag: "Enterprise Application",
         description:
             "A full-stack ERP platform for managing business operations, including invoices, quotations, challans, customers, products, inventory, purchases, payments, and reports. Developed with database-backed workflows, role-based access, and separate development and production environments.",
+        overview:
+            "Abjad ERP runs the day-to-day paperwork of an engineering manufacturer: every quotation, proforma, tax invoice, delivery challan and credit note, the payments received against them, and the stock they move. Business rules live in PostgreSQL itself. Triggers compute line and document totals, GST splits, financial years and document numbers, and payments are allocated to invoices inside the database, so the numbers stay correct no matter which screen or import changed them.",
+        note: "Screenshots are from the test environment with demo data. Customer names are blurred.",
         features: [
             "Invoice & Challan Management",
             "Inventory Management",
@@ -190,14 +219,114 @@ export const PROJECTS = [
             "Git",
             "GitHub",
         ],
+        sections: [
+            {
+                image: "/projects/abjad-erp-dashboard.jpg",
+                title: "Dashboard",
+                body: "A live snapshot for the owner: today's and this month's sales, money still owed by customers, inventory value at purchase price, and quotations waiting for a reply. The chart totals tax invoices for each month of the April–March financial year, and the list on the right shows the latest invoices with their payment status.",
+            },
+            {
+                image: "/projects/abjad-erp-invoices.jpg",
+                title: "Tax invoices",
+                body: "Invoices are grouped into a folder per customer and filtered by financial year, so a year's billing for one company is a single click away. A whole month's invoices can be downloaded as one ZIP of PDFs. Invoice numbers are assigned inside the database transaction, so two people saving at the same moment still get consecutive numbers.",
+            },
+            {
+                image: "/projects/abjad-erp-quotations.jpg",
+                title: "Quotations",
+                body: "Quotations use the same form and the same GST and discount calculations as invoices, so a price is worked out the same way at every stage. They are filed in a folder per customer, and a sent quotation counts as pending on the dashboard until the customer replies.",
+            },
+            {
+                image: "/projects/abjad-erp-payments.jpg",
+                title: "Payments",
+                body: "Receipts are recorded per customer by bank transfer, UPI or cheque and allocated against one or more invoices. Database triggers check that an allocation never exceeds the payment or the invoice balance, then update each invoice to partly paid or paid.",
+            },
+            {
+                image: "/projects/abjad-erp-inventory.jpg",
+                title: "Inventory",
+                body: "Stock on hand for every product, lowest first, with minimum and maximum levels, value at purchase price and out-of-stock, low and in-stock flags. Manual adjustments lock the product row and write a stock movement in the same transaction, so concurrent edits can't lose an update and every change is traceable.",
+            },
+            {
+                image: "/projects/abjad-erp-reports.jpg",
+                title: "Reports",
+                body: "Sales, GST, receivables, stock and purchases for any period: a sales register, GSTR-1 data, customer ledgers, outstanding and ageing, collections and stock movement. Every report can be exported to CSV or XLSX or printed.",
+            },
+        ],
     },
-
-    // Business websites
     {
+        slug: "pulse-crm",
+        category: "fullstack",
+        title: "Pulse CRM",
+        tag: "SaaS Application",
+        description:
+            "A multi-practice CRM for chartered accountants who file GST returns. It tracks which return is due for which client, whether their documents have arrived, notices they have received and the fees they owe, with per-module staff access enforced by Postgres row-level security.",
+        overview:
+            "Pulse CRM is built for chartered accountancy practices that file GST returns for their clients. One installation serves many practices, and each practice only ever sees its own clients. Admins give each staff member no access, view-only or edit access per module, and that rule is enforced three times: by row-level security in Postgres, in the UI, and again in the API layer. The CRM never connects to the GST portal; staff record filing statuses by hand after filing.",
+        note: "Screenshots are from the demo mode, which runs on mock data with no backend.",
+        features: [
+            "GST Compliance Tracking",
+            "Kanban & Calendar Views",
+            "Billing & Ageing",
+            "Notice Management",
+            "Per-module Staff Access",
+            "Multi-tenant Practices",
+        ],
+        tech: [
+            "React",
+            "TypeScript",
+            "Vite",
+            "Supabase",
+            "PostgreSQL",
+            "Supabase Auth",
+            "Row Level Security",
+            "Supabase Realtime",
+            "Edge Functions",
+            "Vitest",
+            "Playwright",
+            "Git",
+            "GitHub",
+        ],
+        sections: [
+            {
+                image: "/projects/crm-dashboard.jpg",
+                title: "Dashboard",
+                body: "What needs attention today: returns due in the next seven days, overdue filings, clients whose documents are late, notices awaiting a reply and fees outstanding. Each figure links to the filtered list behind it, and the view switches between the whole practice and only the work assigned to you.",
+            },
+            {
+                image: "/projects/crm-compliance-board.jpg",
+                title: "Compliance board",
+                body: "Every GST filing (GSTR-1, GSTR-3B, CMP-08 and others) moves across a board from documents pending to filed. Cards show the client, the period, the due date and who is responsible, and overdue work is flagged in red. The same filings are available as a list or as a grid by client.",
+            },
+            {
+                image: "/projects/crm-client.jpg",
+                title: "Client record",
+                body: "One page per client with their GSTIN, registration type, fee plan and assigned staff member, plus tabs for filings, documents, billing, notices, contacts, activities and tasks. Actions such as requesting documents, raising an invoice or logging a call start from here.",
+            },
+            {
+                image: "/projects/crm-billing.jpg",
+                title: "Billing",
+                body: "The practice's own invoices to its clients, with payments and a dues and ageing view. Invoices can be generated in bulk from each client's fee plan, and balances and overdue status are calculated from the payments recorded against them.",
+            },
+            {
+                image: "/projects/crm-calendar.jpg",
+                title: "Calendar",
+                body: "Meetings, tasks, reminders, filing due dates and notice reply dates on one calendar, with month, week and day views. Each kind of entry can be toggled on or off, and items are rescheduled by dragging them to another day.",
+            },
+            {
+                image: "/projects/crm-staff-access.jpg",
+                title: "Staff & access",
+                body: "Admins invite staff by email and set each module to none, view or view & edit. Invited, active and deactivated people are listed with their access level. There is no public sign-up: everyone joins through an invitation.",
+            },
+        ],
+    },
+    {
+        slug: "happy-fabric",
+        category: "fullstack",
         title: "Happy Fabric",
         tag: "Business Website",
         description:
             "A modern website for a fabric business, featuring international and Indian textile brands, dedicated brand pages, and a structured fabric catalogue to help customers explore available collections.",
+        overview:
+            "A website for a men's fabric store in Mumbra, Thane. It lets customers browse the current range online before visiting: fabrics are organised by category, brand and collection, and each one has its own page with its composition and details. Enquiries go straight to the store over WhatsApp or phone, because availability and prices are confirmed in person.",
         features: [
             "Fabric Catalogue",
             "Brand-specific Pages",
@@ -217,12 +346,49 @@ export const PROJECTS = [
             "DNS Configuration",
             "Responsive Design",
         ],
+        sections: [
+            {
+                image: "/projects/happy-fabric-home.jpg",
+                title: "Home",
+                body: "A full-width hero introduces the store with two clear next steps: explore the catalogue or find the store. Call and WhatsApp buttons stay in the header on every page, since most customers get in touch from their phone.",
+            },
+            {
+                image: "/projects/happy-fabric-collection.jpg",
+                title: "The collection",
+                body: "The home page breaks the range into the four kinds of cloth the store sells: premium shirting, premium suiting, linen, and trouser and bottom weights. Each links into the catalogue already filtered to that category.",
+            },
+            {
+                image: "/projects/happy-fabric-catalogue.jpg",
+                title: "Catalogue",
+                body: "A searchable catalogue of every fabric, filterable by category, brand and collection. Each card shows the mill, the fabric name and its composition, pattern and colour at a glance.",
+            },
+            {
+                image: "/projects/happy-fabric-fabric.jpg",
+                title: "Fabric page",
+                body: "Each fabric has its own page with its code, brand, category, collection, composition, colour, pattern and weave. Instead of a cart, the page offers an enquiry on WhatsApp with the fabric already named, or an enquiry form.",
+            },
+            {
+                image: "/projects/happy-fabric-brands.jpg",
+                title: "Brands",
+                body: "The Indian and international mills the store stocks, such as Tessitura Monti, Soktas and Vercelly, each with its country of origin and a link to that brand's fabrics.",
+            },
+            {
+                image: "/projects/happy-fabric-enquiry.jpg",
+                title: "Visit & enquire",
+                body: "The store's address, phone numbers and directions next to an enquiry form that asks what the customer is planning: the fabric, the garment and the quantity they need.",
+            },
+        ],
     },
     {
+        slug: "gilpix-photography",
+        category: "fullstack",
         title: "Gilpix Photography",
         tag: "Photography Portfolio",
         description:
             "A photography website project focused on showcasing wedding photography, presenting visual work through an engaging portfolio, and creating a polished online identity for the photography brand.",
+        overview:
+            "A website for a wedding photography and films studio, with a React front end and a Node.js and Express API serving the studio's stories, services and enquiries. The design is deliberately quiet, with large serif type and a warm palette, so the photographs carry the page.",
+        note: "This build uses generated placeholder artwork in place of the studio's photographs.",
         features: [
             "Photography Portfolio",
             "Visual Storytelling",
@@ -241,8 +407,42 @@ export const PROJECTS = [
             "Web Hosting",
             "Custom Domains",
         ],
+        sections: [
+            {
+                image: "/projects/gilpix-home.jpg",
+                title: "Home",
+                body: "A full-screen hero with the studio's name and promise, and two calls to action: view the wedding stories, or check whether the studio is free on your date.",
+            },
+            {
+                image: "/projects/gilpix-approach.jpg",
+                title: "Approach",
+                body: "Further down the home page, the studio explains how it works: documenting the people, emotions and moments of the day rather than staging them, with a link to its full approach.",
+            },
+            {
+                image: "/projects/gilpix-stories.jpg",
+                title: "Wedding stories",
+                body: "The portfolio, organised by couple rather than by photo. Each story shows the couple, the city, the year and a line about the day, in a staggered two-column layout. The stories are served by the Express API.",
+            },
+            {
+                image: "/projects/gilpix-story.jpg",
+                title: "A single story",
+                body: "Each wedding has its own page that opens on the couple and the kind of ceremony, then walks through the day in chapters, one for each event.",
+            },
+            {
+                image: "/projects/gilpix-services.jpg",
+                title: "Services",
+                body: "Photographs, films and albums, each described in terms of how the wedding actually runs: ceremonies, portraits and the moments in between.",
+            },
+            {
+                image: "/projects/gilpix-enquiry.jpg",
+                title: "Enquiry",
+                body: "The enquiry form asks for what the studio needs to reply honestly: both partners' names, contact details, the wedding date and the location.",
+            },
+        ],
     },
     {
+        slug: "abjad-marketing-website",
+        category: "fullstack",
         title: "Abjad Marketing Website",
         tag: "Marketing Website",
         description:
@@ -267,9 +467,32 @@ export const PROJECTS = [
             "GitHub",
         ],
     },
-
-    // AI and research projects
     {
+        slug: "attendance-management-system",
+        category: "fullstack",
+        title: "Attendance Management System",
+        tag: "Full Stack",
+        description:
+            "Modernized a legacy PHP attendance application into a Laravel-based web application with PostgreSQL, role-based authentication, and separate workflows for administrators, teachers, and students.",
+        features: [
+            "Laravel Migration",
+            "Role-Based Authentication",
+            "PostgreSQL Integration",
+            "Legacy Code Modernization",
+            "Multi-role Workflows",
+        ],
+        tech: [
+            "Laravel",
+            "PHP",
+            "PostgreSQL",
+            "JavaScript",
+        ],
+    },
+
+    // Machine learning and research projects
+    {
+        slug: "trimodal-transformer-indoor-positioning",
+        category: "ml",
         title: "TriModalTransformer Indoor Positioning System",
         tag: "Research",
         description:
@@ -294,6 +517,8 @@ export const PROJECTS = [
         ],
     },
     {
+        slug: "wifi-csi-activity-recognition",
+        category: "ml",
         title: "WiFi CSI Human Activity Recognition",
         tag: "Wireless AI",
         description:
@@ -313,6 +538,8 @@ export const PROJECTS = [
         ],
     },
     {
+        slug: "fall-detection-deep-learning",
+        category: "ml",
         title: "Fall Detection using Deep Learning",
         tag: "Computer Vision",
         description:
@@ -330,28 +557,14 @@ export const PROJECTS = [
             "Transfer Learning",
         ],
     },
-
-    // Full-stack application
-    {
-        title: "Attendance Management System",
-        tag: "Full Stack",
-        description:
-            "Modernized a legacy PHP attendance application into a Laravel-based web application with PostgreSQL, role-based authentication, and separate workflows for administrators, teachers, and students.",
-        features: [
-            "Laravel Migration",
-            "Role-Based Authentication",
-            "PostgreSQL Integration",
-            "Legacy Code Modernization",
-            "Multi-role Workflows",
-        ],
-        tech: [
-            "Laravel",
-            "PHP",
-            "PostgreSQL",
-            "JavaScript",
-        ],
-    },
 ];
+
+/** Full-stack projects that have screenshots get their own page. */
+export const hasProjectPage = (project: Project) =>
+    project.category === "fullstack" && (project.sections?.length ?? 0) > 0;
+
+export const getProject = (slug: string) =>
+    PROJECTS.find((project) => project.slug === slug && hasProjectPage(project));
 
 export const ACHIEVEMENTS = [
     {
