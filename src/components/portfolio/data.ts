@@ -698,27 +698,6 @@ export const PROJECTS: Project[] = [
             },
         ],
     },
-    {
-        slug: "attendance-management-system",
-        category: "fullstack",
-        title: "Attendance Management System",
-        tag: "Full Stack",
-        description:
-            "Modernized a legacy PHP attendance application into a Laravel-based web application with PostgreSQL, role-based authentication, and separate workflows for administrators, teachers, and students.",
-        features: [
-            "Laravel Migration",
-            "Role-Based Authentication",
-            "PostgreSQL Integration",
-            "Legacy Code Modernization",
-            "Multi-role Workflows",
-        ],
-        tech: [
-            "Laravel",
-            "PHP",
-            "PostgreSQL",
-            "JavaScript",
-        ],
-    },
 
     // Machine learning and research projects
     {
