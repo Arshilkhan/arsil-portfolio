@@ -793,7 +793,7 @@ export const ACHIEVEMENTS = [
     },
     {
         title: "Full Stack Web Development",
-        body: "Shipped modern Laravel applications with secure, role-based architectures.",
+        body: "Shipped business applications and websites with React, TypeScript and PostgreSQL, including role-based access.",
         icon: TbBinaryTree,
         stat: "5+",
         statLabel: "Apps shipped",

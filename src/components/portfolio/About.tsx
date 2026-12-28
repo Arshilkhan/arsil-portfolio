@@ -41,8 +41,8 @@ export function About() {
             On the software engineering side, I've developed an{" "}
             <span className="font-semibold text-primary">ERP platform</span>{" "}
             for managing invoices, challans, inventory, purchases, and business
-            workflows, along with business websites and a Laravel-based
-            attendance management system. I work with React, TypeScript,
+            workflows, along with a CRM for accountants, a project management
+            app, and business websites. I work with React, TypeScript,
             JavaScript, PHP, PostgreSQL, Supabase, REST APIs, and deployment
             tools to build complete applications.
           </p>
