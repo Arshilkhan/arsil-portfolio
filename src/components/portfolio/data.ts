@@ -192,7 +192,7 @@ export const PROJECTS: Project[] = [
             "A full-stack ERP platform for managing business operations, including invoices, quotations, challans, customers, products, inventory, purchases, payments, and reports. Developed with database-backed workflows, role-based access, and separate development and production environments.",
         overview:
             "Abjad ERP runs the day-to-day paperwork of an engineering manufacturer: every quotation, proforma, tax invoice, delivery challan and credit note, the payments received against them, and the stock they move. Business rules live in PostgreSQL itself. Triggers compute line and document totals, GST splits, financial years and document numbers, and payments are allocated to invoices inside the database, so the numbers stay correct no matter which screen or import changed them.",
-        note: "Screenshots are from the test environment with demo data. Customer names are blurred.",
+        note: "Screenshots are from a test copy with made-up customers and figures.",
         features: [
             "Invoice & Challan Management",
             "Inventory Management",
@@ -223,7 +223,7 @@ export const PROJECTS: Project[] = [
             {
                 image: "/projects/abjad-erp-dashboard.jpg",
                 title: "Dashboard",
-                body: "A live snapshot for the owner: today's and this month's sales, money still owed by customers, inventory value at purchase price, and quotations waiting for a reply. The chart totals tax invoices for each month of the April–March financial year, and the list on the right shows the latest invoices with their payment status.",
+                body: "A live snapshot for the owner: today's and this month's sales, money still owed by customers, inventory value at purchase price, and quotations waiting for a reply. The chart totals tax invoices for each month of the April–March financial year, and the list on the right shows what has to be delivered next and what is already late.",
             },
             {
                 image: "/projects/abjad-erp-invoices.jpg",
@@ -231,9 +231,24 @@ export const PROJECTS: Project[] = [
                 body: "Invoices are grouped into a folder per customer and filtered by financial year, so a year's billing for one company is a single click away. A whole month's invoices can be downloaded as one ZIP of PDFs. Invoice numbers are assigned inside the database transaction, so two people saving at the same moment still get consecutive numbers.",
             },
             {
+                image: "/projects/abjad-erp-invoice-document.jpg",
+                title: "Invoice document",
+                body: "Every invoice opens as the printed document the customer receives, with buyer and company GST details, line items, CGST and SGST or IGST, and the rounded total. From here it can be edited, duplicated, cancelled or downloaded as a PDF, and separate tabs hold rejected items and the invoice's history.",
+            },
+            {
                 image: "/projects/abjad-erp-quotations.jpg",
                 title: "Quotations",
                 body: "Quotations use the same form and the same GST and discount calculations as invoices, so a price is worked out the same way at every stage. They are filed in a folder per customer, and a sent quotation counts as pending on the dashboard until the customer replies.",
+            },
+            {
+                image: "/projects/abjad-erp-challans.jpg",
+                title: "Delivery challans",
+                body: "Challans record the goods that leave the workshop, with the transporter, the reason for movement and the customer's PO number. They carry quantities but no prices, and are filed in a folder per customer like invoices and quotations.",
+            },
+            {
+                image: "/projects/abjad-erp-notes.jpg",
+                title: "Credit & debit notes",
+                body: "Corrections after an invoice has gone out, such as goods rejected on inspection or a rate difference, are raised as credit or debit notes. They have their own number series for each financial year and are taken into account in the sales and GST reports.",
             },
             {
                 image: "/projects/abjad-erp-payments.jpg",
@@ -241,9 +256,24 @@ export const PROJECTS: Project[] = [
                 body: "Receipts are recorded per customer by bank transfer, UPI or cheque and allocated against one or more invoices. Database triggers check that an allocation never exceeds the payment or the invoice balance, then update each invoice to partly paid or paid.",
             },
             {
+                image: "/projects/abjad-erp-customers.jpg",
+                title: "Customers",
+                body: "The customer directory holds contacts, GSTIN, state and credit limit. Each document keeps its own copy of the customer's details, so editing a customer never changes an old invoice.",
+            },
+            {
                 image: "/projects/abjad-erp-inventory.jpg",
                 title: "Inventory",
                 body: "Stock on hand for every product, lowest first, with minimum and maximum levels, value at purchase price and out-of-stock, low and in-stock flags. Manual adjustments lock the product row and write a stock movement in the same transaction, so concurrent edits can't lose an update and every change is traceable.",
+            },
+            {
+                image: "/projects/abjad-erp-purchases.jpg",
+                title: "Purchases",
+                body: "Purchase orders to vendors, with the expected delivery date and a status from draft to received. Vendors have their own directory with GST and contact details, and a new vendor can be added while writing an order.",
+            },
+            {
+                image: "/projects/abjad-erp-deliverables.jpg",
+                title: "Deliverables",
+                body: "What has been promised to which customer, and by when. Open work is grouped into overdue, today, tomorrow, this week and later, and a summary is emailed every morning so nothing depends on someone opening the app.",
             },
             {
                 image: "/projects/abjad-erp-reports.jpg",
@@ -297,9 +327,29 @@ export const PROJECTS: Project[] = [
                 body: "Every GST filing (GSTR-1, GSTR-3B, CMP-08 and others) moves across a board from documents pending to filed. Cards show the client, the period, the due date and who is responsible, and overdue work is flagged in red. The same filings are available as a list or as a grid by client.",
             },
             {
+                image: "/projects/crm-grid.jpg",
+                title: "Filings by client",
+                body: "The same filings as a grid, with a row per client and a column per return. It answers the month-end question at a glance: which clients are finished, and what is still holding up the others.",
+            },
+            {
+                image: "/projects/crm-documents.jpg",
+                title: "Documents",
+                body: "Each month's document checklist for each client, showing how many items have arrived, when they were due and when the last reminder went out. Requests can be created for one client or for all of them at once.",
+            },
+            {
                 image: "/projects/crm-client.jpg",
                 title: "Client record",
                 body: "One page per client with their GSTIN, registration type, fee plan and assigned staff member, plus tabs for filings, documents, billing, notices, contacts, activities and tasks. Actions such as requesting documents, raising an invoice or logging a call start from here.",
+            },
+            {
+                image: "/projects/crm-notices.jpg",
+                title: "Notices",
+                body: "GST notices clients have received, with the form, reference number, reply-by date, status and the person handling each one. The time left is shown next to the date, and it stands out as the deadline gets close.",
+            },
+            {
+                image: "/projects/crm-enquiries.jpg",
+                title: "Enquiries",
+                body: "Prospective clients on a board, from the first call to onboarding. Each card shows the service they asked about, where the enquiry came from and the fee quoted.",
             },
             {
                 image: "/projects/crm-billing.jpg",
@@ -312,9 +362,109 @@ export const PROJECTS: Project[] = [
                 body: "Meetings, tasks, reminders, filing due dates and notice reply dates on one calendar, with month, week and day views. Each kind of entry can be toggled on or off, and items are rescheduled by dragging them to another day.",
             },
             {
+                image: "/projects/crm-reminders.jpg",
+                title: "Reminders",
+                body: "Open notices get reminders seven, three and one day before the reply is due, and staff can add their own. Reminders missed while the app was closed are collected here instead of being lost.",
+            },
+            {
+                image: "/projects/crm-reports.jpg",
+                title: "Reports",
+                body: "Filing status by month: what was filed on time, filed late or is still open, for the whole practice or one staff member. Other reports cover overdue filings, pending documents, notices, fee ageing and staff workload, and each one can be exported to CSV.",
+            },
+            {
                 image: "/projects/crm-staff-access.jpg",
                 title: "Staff & access",
                 body: "Admins invite staff by email and set each module to none, view or view & edit. Invited, active and deactivated people are listed with their access level. There is no public sign-up: everyone joins through an invitation.",
+            },
+        ],
+    },
+    {
+        slug: "pms",
+        category: "fullstack",
+        title: "PMS",
+        tag: "Project & Attendance Management",
+        description:
+            "A project management and attendance app for teams. Work is planned on Kanban boards with assignees, priorities and comments, and the same app handles clocking in and out, leave, approvals and login history, with access set by role.",
+        overview:
+            "PMS brings two things a small company usually keeps in separate tools into one: the work, and the working day. Teams plan projects on a shared board and discuss each task where it lives. The same people clock in, take breaks and request leave there, and admins see attendance without collecting spreadsheets. Every page and server action checks the signed-in user's role and project membership on the server. There is no public sign-up: a super admin creates each account.",
+        note: "Screenshots are from a demo copy with made-up people and projects.",
+        features: [
+            "Kanban Task Boards",
+            "Attendance & Breaks",
+            "Leave Approvals",
+            "Clock-in Restrictions",
+            "Login History",
+            "Role-Based Access",
+        ],
+        tech: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Neon Postgres",
+            "Drizzle ORM",
+            "Clerk",
+            "Server Actions",
+            "Zod",
+            "Vercel",
+            "Git",
+            "GitHub",
+        ],
+        sections: [
+            {
+                image: "/projects/pms-dashboard.jpg",
+                title: "Dashboard",
+                body: "The start of the day on one page: a clock with breaks and progress towards the daily target, then the person's open tasks, anything overdue, and how far each project has come.",
+            },
+            {
+                image: "/projects/pms-board.jpg",
+                title: "Task board",
+                body: "Each project has a board with four columns, from To do to Done, and tasks move by drag and drop. Cards show priority, due date, assignee and the number of comments. Members and project settings sit below the board, so managing a project never means leaving it.",
+            },
+            {
+                image: "/projects/pms-task.jpg",
+                title: "Task details",
+                body: "A task keeps its description, status, priority, assignee and due date next to its discussion. Only project members can be assigned to a task, and only they and admins can open it.",
+            },
+            {
+                image: "/projects/pms-projects.jpg",
+                title: "Projects",
+                body: "All projects with their status, deadline, team size and progress. Admins see every project, and members see only the ones they have been added to.",
+            },
+            {
+                image: "/projects/pms-attendance.jpg",
+                title: "My attendance",
+                body: "Everyone can check their own month: hours worked, late days and leave on a calendar, with a timesheet beside it. Days are marked present, half day, short or absent from the hours actually worked, so flexible hours and several shifts in a day both work.",
+            },
+            {
+                image: "/projects/pms-team-attendance.jpg",
+                title: "Team attendance",
+                body: "Admins see who is clocked in right now, the day's entries for the whole team and a monthly summary, which exports to CSV.",
+            },
+            {
+                image: "/projects/pms-corrections.jpg",
+                title: "Corrections",
+                body: "Admins can open one person's month and fix a missed or wrong entry. Every correction needs a reason and is written to a log, so the record shows what was changed and by whom.",
+            },
+            {
+                image: "/projects/pms-leave-approvals.jpg",
+                title: "Leave approvals",
+                body: "Staff request full or half days of casual, sick, earned or unpaid leave. Admins approve or reject each request with an optional note, and approved leave shows up in the attendance calendar.",
+            },
+            {
+                image: "/projects/pms-settings.jpg",
+                title: "Clock-in rules",
+                body: "Clocking in can be limited to the office network, to a radius around an office, or to a combination of the two. The server checks the request's IP address and the location shared by the browser, and people who work remotely can be exempted.",
+            },
+            {
+                image: "/projects/pms-logins.jpg",
+                title: "Login history",
+                body: "Who is online now, and when each person signed in and out, with device, IP address and duration. Sessions left unused are closed after a set time and recorded at the last moment of activity.",
+            },
+            {
+                image: "/projects/pms-team.jpg",
+                title: "Team",
+                body: "The super admin creates accounts, sets each person's access, resets passwords and disables people who leave while keeping their history.",
             },
         ],
     },
@@ -358,9 +508,24 @@ export const PROJECTS: Project[] = [
                 body: "The home page breaks the range into the four kinds of cloth the store sells: premium shirting, premium suiting, linen, and trouser and bottom weights. Each links into the catalogue already filtered to that category.",
             },
             {
+                image: "/projects/happy-fabric-edits.jpg",
+                title: "Curated edits",
+                body: "A darker band on the home page shows the cloth itself: summer and linen, everyday elegance, and wedding and occasion. Large close-up photographs let the texture do the selling.",
+            },
+            {
+                image: "/projects/happy-fabric-experience.jpg",
+                title: "In-store experience",
+                body: "The home page also makes the case for a visit, because colour, texture and weight are hard to judge on a screen. A separate strip invites tailors and style professionals to browse or send an enquiry.",
+            },
+            {
                 image: "/projects/happy-fabric-catalogue.jpg",
                 title: "Catalogue",
                 body: "A searchable catalogue of every fabric, filterable by category, brand and collection. Each card shows the mill, the fabric name and its composition, pattern and colour at a glance.",
+            },
+            {
+                image: "/projects/happy-fabric-occasions.jpg",
+                title: "Collections",
+                body: "For customers who know the occasion but not the cloth, the range is also grouped by use: everyday, business and formal, wedding, summer, and premium. Each collection links to its fabrics in the catalogue.",
             },
             {
                 image: "/projects/happy-fabric-fabric.jpg",
@@ -371,6 +536,11 @@ export const PROJECTS: Project[] = [
                 image: "/projects/happy-fabric-brands.jpg",
                 title: "Brands",
                 body: "The Indian and international mills the store stocks, such as Tessitura Monti, Soktas and Vercelly, each with its country of origin and a link to that brand's fabrics.",
+            },
+            {
+                image: "/projects/happy-fabric-story.jpg",
+                title: "Our story",
+                body: "A short page on how the store thinks about choosing cloth, built around four steps: see, feel, understand and compare.",
             },
             {
                 image: "/projects/happy-fabric-enquiry.jpg",
@@ -388,7 +558,7 @@ export const PROJECTS: Project[] = [
             "A photography website project focused on showcasing wedding photography, presenting visual work through an engaging portfolio, and creating a polished online identity for the photography brand.",
         overview:
             "A website for a wedding photography and films studio, with a React front end and a Node.js and Express API serving the studio's stories, services and enquiries. The design is deliberately quiet, with large serif type and a warm palette, so the photographs carry the page.",
-        note: "This build uses generated placeholder artwork in place of the studio's photographs.",
+        note: "The photographs are stock images, used until the studio adds its own work.",
         features: [
             "Photography Portfolio",
             "Visual Storytelling",
@@ -419,6 +589,16 @@ export const PROJECTS: Project[] = [
                 body: "Further down the home page, the studio explains how it works: documenting the people, emotions and moments of the day rather than staging them, with a link to its full approach.",
             },
             {
+                image: "/projects/gilpix-featured.jpg",
+                title: "Featured stories",
+                body: "Selected weddings on the home page, set on an uneven editorial grid so the page reads like a magazine spread and not a gallery of thumbnails.",
+            },
+            {
+                image: "/projects/gilpix-film.jpg",
+                title: "Wedding films",
+                body: "Films get their own dark section, which sets them apart from the photographs and gives the featured film a large frame.",
+            },
+            {
                 image: "/projects/gilpix-stories.jpg",
                 title: "Wedding stories",
                 body: "The portfolio, organised by couple rather than by photo. Each story shows the couple, the city, the year and a line about the day, in a staggered two-column layout. The stories are served by the Express API.",
@@ -429,14 +609,29 @@ export const PROJECTS: Project[] = [
                 body: "Each wedding has its own page that opens on the couple and the kind of ceremony, then walks through the day in chapters, one for each event.",
             },
             {
+                image: "/projects/gilpix-chapter.jpg",
+                title: "Story chapters",
+                body: "Inside a story, each chapter has a title, a line of text and its own arrangement of photographs, from the haldi and the ceremony to the couple's portraits. Space for each image is reserved in advance, so the page doesn't jump while photographs load.",
+            },
+            {
                 image: "/projects/gilpix-services.jpg",
                 title: "Services",
                 body: "Photographs, films and albums, each described in terms of how the wedding actually runs: ceremonies, portraits and the moments in between.",
             },
             {
+                image: "/projects/gilpix-about.jpg",
+                title: "Behind Gilpix",
+                body: "The studio's story, philosophy and team, followed by what a couple can expect before, during and after the wedding.",
+            },
+            {
+                image: "/projects/gilpix-instagram.jpg",
+                title: "Instagram",
+                body: "A grid of recent frames near the end of the home page links to the studio's Instagram profile.",
+            },
+            {
                 image: "/projects/gilpix-enquiry.jpg",
                 title: "Enquiry",
-                body: "The enquiry form asks for what the studio needs to reply honestly: both partners' names, contact details, the wedding date and the location.",
+                body: "The enquiry form asks for what the studio needs to reply honestly: both partners' names, contact details, the wedding date and the location. Venue, guest count, budget and the services wanted can be added too. The API checks every field and limits repeated submissions.",
             },
         ],
     },
@@ -447,6 +642,8 @@ export const PROJECTS: Project[] = [
         tag: "Marketing Website",
         description:
             "A standalone marketing website developed to establish the Abjad brand online, communicate its offerings, and provide visitors with a clear, responsive browsing experience.",
+        overview:
+            "The website of Abjad Engineering Works, a precision machining company in Ambarnath, near Mumbai. It is a single page that takes a buyer from what the workshop can make, through its machines and products, to a phone call or an enquiry. Page titles, descriptions and structured data are written for people searching for CNC and VMC machining in the area.",
         features: [
             "Brand Presentation",
             "Responsive UI",
@@ -465,6 +662,38 @@ export const PROJECTS: Project[] = [
             "HTTPS / SSL",
             "Git",
             "GitHub",
+        ],
+        sections: [
+            {
+                image: "/projects/abjad-site-home.jpg",
+                title: "Home",
+                body: "The first screen says what the company does and where, next to a panel styled like a machine display that shows the workshop's capacity. Calling and requesting a quote are both one tap away.",
+            },
+            {
+                image: "/projects/abjad-site-machines.jpg",
+                title: "Machines",
+                body: "The CNC lathes, vertical machining centre and conventional lathe, each with a photograph and the figures an engineer looks for: turning diameter, length, spindle speed and control system.",
+            },
+            {
+                image: "/projects/abjad-site-products.jpg",
+                title: "Products",
+                body: "Shafts, flanges, bushes, gears, couplings and custom parts, each with a short description, followed by the areas the workshop serves.",
+            },
+            {
+                image: "/projects/abjad-site-about.jpg",
+                title: "About",
+                body: "Who the company is and what it machines, beside a short list of its strengths. The place names and services are written into the text so that local searches can find them.",
+            },
+            {
+                image: "/projects/abjad-site-why-us.jpg",
+                title: "Why choose us",
+                body: "Five reasons to work with the company, covering equipment, quality checks, precision, pricing and delivery, on a dark band that breaks up the page.",
+            },
+            {
+                image: "/projects/abjad-site-contact.jpg",
+                title: "Contact",
+                body: "Address, phone numbers, email and GSTIN beside a short enquiry form that asks only for a name, a phone number and the requirement. A map below shows the way to the workshop.",
+            },
         ],
     },
     {
