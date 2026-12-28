@@ -652,9 +652,11 @@ export const PROJECTS: Project[] = [
         ],
         tech: [
             "React",
-            "TypeScript",
-            "Tailwind CSS",
+            "JavaScript",
+            "CSS",
             "Vite",
+            "Node.js",
+            "Express",
             "Vercel",
             "Cloudflare",
             "Custom Domains",
